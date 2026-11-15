@@ -7,7 +7,6 @@ bool init_bus(Bus *bus) {
     return false;
 
   bus->a20_gate = true;
-  bus->high_fetch = true;
 
   return true;
 }
