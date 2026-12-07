@@ -15,6 +15,7 @@
 // protection enable bit | 0 - Real Mode , 1 - Protected mode
 #define PE(CR0) (CR0 & 1)
 #define PG(CR0) (CR0 >> 31)
+#define VM(EFLAGS) ((EFLAGS >> 17) & 1)
 
 
 typedef struct Bus Bus;

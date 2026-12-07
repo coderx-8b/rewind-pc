@@ -1,4 +1,5 @@
 #include "i486/bus.h"
+#include "i486/cpu.h"
 #include "i486/mmu.h"
 
 
@@ -19,7 +20,7 @@ uint8_t fetch_inst(Bus *bus) {
   if (PE(bus->cpu->cr0) == 0) {
     // processor in real mode
     return mem_get_byte(bus->mem, gen_rm_addr(bus));
-  } else {
+  } else if (PE(bus->cpu->cr0) == 1 && VM(bus->cpu->eflags) == 0){
     // in protected mode
     return mem_get_byte(bus->mem, gen_pm_addr(bus));
   }
