@@ -25,7 +25,7 @@ uint32_t gen_rm_addr(Bus *bus){
     uint32_t addr = 0;
     const Cpu *cpu = bus->cpu;
 
-    if (cpu->eip > cpu->cs.limit) {
+    if (cpu->eip > cpu->cs.limit) { // mark as a flag on a instruction
       // TODO: generate General protection exception (do again after basics are
       // implemented)
       generate_gp(bus); // TODO: temprory impl
@@ -38,6 +38,14 @@ uint32_t gen_rm_addr(Bus *bus){
 
 // This function generate protected mode address
 
+// Instruction fetch in protected mode (PE == 1 && VM == 0)
+// logical address = cs_base_address + eip
+// if g==1 then cs_limit << 12 | 0x00000FFF (4kb to 4gb)
+// if eip + instruction length - 1 > cs_limit then generate gp
+// generate gp exception
+// if not then
+// if paging is disabled then logical address is physical address
+
 uint32_t gen_pm_addr(Bus *bus) {
 
     uint32_t addr = 0;
@@ -48,11 +56,11 @@ uint32_t gen_pm_addr(Bus *bus) {
 
 
     addr = cpu->cs.base_addr;
-    if (Default_Operation_Size(cpu->cs.attrs)) {
-        addr += cpu->eip;
-    } else {
-        addr += IP(cpu->eip);
+    if (cpu->eip > cpu->cs.limit) {
+        // flag the instruction for gp and when decode generate exception
     }
+
+    addr = cpu->cs.base_addr + cpu->eip;
 
     apply_a20_gate(bus->a20_gate, &addr);
     return addr;

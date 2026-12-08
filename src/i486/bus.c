@@ -1,5 +1,6 @@
 #include "i486/bus.h"
 #include "i486/cpu.h"
+#include "i486/instructions.h"
 #include "i486/mmu.h"
 
 
@@ -15,7 +16,7 @@ bool init_bus(Bus *bus) {
 // NOTE: instruction fetch default to CS segment selector
 
 // TODO: Exceptions, see when to generate exceptions
-uint8_t fetch_inst(Bus *bus) {
+uint8_t fetch_inst_byte(Bus *bus) {
 
   if (PE(bus->cpu->cr0) == 0) {
     // processor in real mode
@@ -23,6 +24,6 @@ uint8_t fetch_inst(Bus *bus) {
   } else if (PE(bus->cpu->cr0) == 1 && VM(bus->cpu->eflags) == 0){
     // in protected mode
     return mem_get_byte(bus->mem, gen_pm_addr(bus));
-  }
+  } 
   return 0xFF;
 }

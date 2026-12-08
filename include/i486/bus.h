@@ -8,14 +8,15 @@
 
 
 typedef struct Bus {
-    bool a20_gate;  // a20 gate controls address wrap arround for real mode
     Cpu *cpu;
     Memory *mem;
+    bool a20_gate;  // a20 gate controls address wrap arround for real mode
+    uint8_t exception_mark; // if zero no exception to generate
 
 } Bus;
 
 bool init_bus(Bus *bus);
 
-uint8_t fetch_inst(Bus *bus);
+uint8_t fetch_inst_byte(Bus *bus);
 
 #endif
