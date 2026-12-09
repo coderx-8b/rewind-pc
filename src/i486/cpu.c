@@ -1,4 +1,6 @@
 #include "i486/cpu.h"
+#include "i486/bus.h"
+#include "i486/instructions.h"
 #include <stdint.h>
 #include <i486/memory.h>
 
@@ -89,6 +91,17 @@ bool init_cpu(Cpu *cpu) {
 
     return true;
 
+}
+
+
+void exceute_inst(Cpu *cpu) {
+    uint8_t op = fetch_inst_byte(cpu->bus);
+    // if (cpu->bus->exception_mark == EXCEPTION_GP)
+    InstructionInfo inst_info;
+    InstructionName inst = decode(cpu,  op, &inst_info);
+    
+    switch(inst) {
+    }
 }
 
 

@@ -534,5 +534,9 @@ typedef struct InstructionInfo {
 
   uint8_t mod_rm;
 
+  bool operand_size;    // false 16, true for 32
+  bool address_size;    // false 16, true for 32
+
+
 } InstructionInfo;
 #endif

@@ -15,8 +15,15 @@
 // protection enable bit | 0 - Real Mode , 1 - Protected mode
 #define PE(CR0) (CR0 & 1)
 #define PG(CR0) (CR0 >> 31)
+#define CS_ATTR_D(ATTR) ((ATTR>>3)&1)
 #define VM(EFLAGS) ((EFLAGS >> 17) & 1)
+#define REAL_MODE 0
+#define PROTECTED_MODE 1
+#define VIRTUAL_MODE 2
 
+#define NO_PREFIX 0
+#define OPERAND_SIZE_PREFIX (1<<0)
+#define ADDRESS_SIZE_PREFIX (1<<1)
 
 typedef struct Bus Bus;
 
@@ -27,7 +34,6 @@ uint8_t mem_byte_fetch(Bus *bus, uint32_t addr);
 uint8_t mem_fetch_next_byte(Bus *bus);
 uint16_t mem_word_fetch(Bus *bus, uint32_t addr);
 uint32_t mem_dword_fetch(Bus *bus, uint32_t addr);
-
 
 
 typedef struct Cpu {
@@ -132,6 +138,10 @@ typedef struct Cpu {
   uint32_t tr6;
   uint32_t tr7;
 
+  uint8_t exception_mark; // if zero no exception to generate
+  uint8_t mode; // 0 for real mode, 1 for protected mode and 2 for virtual mode
+  uint16_t prefix_override;  
+
 } Cpu;
 
 /*
@@ -152,5 +162,7 @@ typedef struct Cpu {
 bool init_cpu(Cpu *cpu);
 
 InstructionName decode(Cpu *cpu, uint8_t op, InstructionInfo *inst_info);
+
+void execute_inst(Cpu *cpu);
 
 #endif

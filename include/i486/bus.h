@@ -7,11 +7,11 @@
 
 
 
+
 typedef struct Bus {
     Cpu *cpu;
     Memory *mem;
     bool a20_gate;  // a20 gate controls address wrap arround for real mode
-    uint8_t exception_mark; // if zero no exception to generate
 
 } Bus;
 
