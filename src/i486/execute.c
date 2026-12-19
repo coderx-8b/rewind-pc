@@ -3,9 +3,90 @@
 #include <i486/cpu.h>
 #include <stdint.h>
 
-static inline void add_eb_gb(Cpu *cpu, InstructionInfo *inst_info) {
+void resolve_mod_16(Cpu* cpu, InstructionInfo *inst_info) {
+  int mod = (inst_info->mod_rm >> 6) & 3;
+  int rm = inst_info->mod_rm & 7;
+  uint32_t addr;
+  switch (rm) {
+  case 0:
+    if (mod == 0) {
+        addr = GET_LOW_WORD(cpu->ebx) + GET_LOW_WORD(cpu->esi);
 
+    } else if (mod == 1) {
+
+    } else {
+    }
+    break;
+  case 1:
+
+    if (mod == 0) {
+
+    } else if (mod == 1) {
+
+    } else {
+    }
+    break;
+  case 2:
+
+    if (mod == 0) {
+
+    } else if (mod == 1) {
+
+    } else {
+    }
+    break;
+  case 3:
+
+    if (mod == 0) {
+
+    } else if (mod == 1) {
+
+    } else {
+    }
+    break;
+
+  case 4:
+
+    if (mod == 0) {
+
+    } else if (mod == 1) {
+
+    } else {
+    }
+    break;
+  case 5:
+
+    if (mod == 0) {
+
+    } else if (mod == 1) {
+
+    } else {
+    }
+    break;
+  case 6:
+
+    if (mod == 0) {
+
+    } else if (mod == 1) {
+
+    } else {
+    }
+    break;
+  case 7:
+
+    if (mod == 0) {
+
+    } else if (mod == 1) {
+
+    } else {
+    }
+    break;
+  }
+
+  // register mode is handled by instructions
 }
+
+static inline void add_Eb_Gb(Cpu *cpu, InstructionInfo *inst_info) {}
 
 static inline void set_default_op_size(Cpu *cpu, InstructionInfo *inst_info) {
 
@@ -43,7 +124,7 @@ void execute_inst(Cpu *cpu) {
   switch (inst) {
 
   case ADD_Eb_Gb:
-    add_eb_gb(cpu, &inst_info);
+    add_Eb_Gb(cpu, &inst_info);
     break;
   }
 }

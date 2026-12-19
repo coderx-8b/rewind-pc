@@ -13,6 +13,14 @@ bool init_bus(Bus *bus) {
   return true;
 }
 
+uint8_t* get_byte_addr(Bus *bus) {
+
+}
+
+uint8_t get_byte(Bus *bus) {
+
+}
+
 // NOTE: instruction fetch default to CS segment selector
 
 // TODO: Exceptions, see when to generate exceptions

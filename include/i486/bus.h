@@ -17,6 +17,9 @@ typedef struct Bus {
 
 bool init_bus(Bus *bus);
 
+
+uint8_t* get_byte_addr(Bus *bus);
+uint8_t get_byte(Bus *bus);
 uint8_t fetch_inst_byte(Bus *bus);
 
 #endif
