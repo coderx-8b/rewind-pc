@@ -25,6 +25,7 @@
 #define OPERAND_SIZE_PREFIX (1<<0)
 #define ADDRESS_SIZE_PREFIX (1<<1)
 
+
 typedef struct Bus Bus;
 
 // needs to be defined somewhere so cpu can have access to other components
@@ -164,5 +165,8 @@ bool init_cpu(Cpu *cpu);
 InstructionName decode(Cpu *cpu, uint8_t op, InstructionInfo *inst_info);
 
 void execute_inst(Cpu *cpu);
+
+void resolve_mod16(Cpu *cpu, InstructionInfo *inst_info);
+
 
 #endif

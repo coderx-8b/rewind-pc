@@ -6,10 +6,19 @@
 #include <stdint.h>
 
 constexpr int Default_grp_value = 0xFFF;
+constexpr uint8_t DEFAULT_OP_SIZE = 0;
+constexpr uint8_t DEFAULT_ADDR_SIZE = 0;
+constexpr uint8_t ADDRESS16 = 1;
+constexpr uint8_t ADDRESS32 = 2;
+constexpr uint8_t OPERAND8 = 1;
+constexpr uint8_t OPERAND16 = 2;
+constexpr uint8_t OPERAND32 = 3;
+
 
 #define INST_IS_Grp12345(inst) (inst >= Default_grp_value)  // checking only if greater than Default_grp_value as for one_byte_opcodetable will have only grp 1 2 3 4 and 5 not 6 7 8
 
 #define INST_IS_Grp678(inst) (inst >= (Default_grp_value + 13))
+
 
 typedef enum InstructionName {
 
@@ -534,8 +543,8 @@ typedef struct InstructionInfo {
 
   uint8_t mod_rm;
 
-  bool operand_size;    // false 16, true for 32
-  bool address_size;    // false 16, true for 32
+  uint8_t operand_size;
+  uint8_t address_size;
   void *op1;
   uint32_t op2;
   uint8_t seg_to_use;
