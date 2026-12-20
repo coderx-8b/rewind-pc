@@ -545,7 +545,7 @@ typedef struct InstructionInfo {
 
   uint8_t operand_size;
   uint8_t address_size;
-  void *op1;
+  uint32_t op1;
   uint32_t op2;
   uint8_t seg_to_use;
 } InstructionInfo;

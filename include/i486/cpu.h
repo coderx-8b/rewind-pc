@@ -167,6 +167,10 @@ InstructionName decode(Cpu *cpu, uint8_t op, InstructionInfo *inst_info);
 void execute_inst(Cpu *cpu);
 
 void resolve_mod16(Cpu *cpu, InstructionInfo *inst_info);
+void resolve_mod32(Cpu *cpu, InstructionInfo *inst_info);
+
+extern uint32_t* registers_byte[];
+extern uint32_t* registers_d_word[];
 
 
 #endif

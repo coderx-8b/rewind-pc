@@ -1,6 +1,4 @@
 #include "i486/cpu.h"
-#include "i486/bus.h"
-#include "i486/instructions.h"
 #include <stdint.h>
 #include <i486/memory.h>
 
@@ -36,6 +34,32 @@ static inline void slwlb(uint32_t *reg, uint8_t val) {
 #define SET_SI(val) slw(&cpu->esi, val)
 #define SET_DI(val) slw(&cpu->edi, val)
 #define SET_SP(val) slw(&cpu->esp, val)
+
+uint32_t* registers_byte[8];
+uint32_t* registers_d_word[8];
+
+
+static inline void init_registers_table(Cpu *cpu) {
+    registers_byte[0] = &cpu->eax;
+    registers_byte[1] = &cpu->ecx;
+    registers_byte[2] = &cpu->edx;
+    registers_byte[3] = &cpu->ebx;
+    registers_byte[4] = &cpu->eax;
+    registers_byte[5] = &cpu->ecx;
+    registers_byte[6] = &cpu->edx;
+    registers_byte[7] = &cpu->ebx;
+
+    registers_d_word[0] = &cpu->eax;
+    registers_d_word[1] = &cpu->ecx;
+    registers_d_word[2] = &cpu->edx;
+    registers_d_word[3] = &cpu->ebx;
+    registers_d_word[4] = &cpu->esp;
+    registers_d_word[5] = &cpu->ebp;
+    registers_d_word[6] = &cpu->esi;
+    registers_d_word[7] = &cpu->edi;
+
+
+}
 
 
 // Returns false if initialization fails or true on success
@@ -89,19 +113,12 @@ bool init_cpu(Cpu *cpu) {
     cpu->ldtr.selector = 0x0;
     cpu->tr.selector = 0x0;
 
+    init_registers_table(cpu);
+
     return true;
 
 }
 
 
-void exceute_inst(Cpu *cpu) {
-    uint8_t op = fetch_inst_byte(cpu->bus);
-    // if (cpu->bus->exception_mark == EXCEPTION_GP)
-    InstructionInfo inst_info;
-    InstructionName inst = decode(cpu,  op, &inst_info);
-    
-    switch(inst) {
-    }
-}
 
 

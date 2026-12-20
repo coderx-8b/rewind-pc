@@ -13,12 +13,12 @@ bool init_bus(Bus *bus) {
   return true;
 }
 
-uint8_t* get_byte_addr(Bus *bus) {
-
+uint8_t get_byte(Bus *bus, uint32_t addr) {
+    return 0x0;
 }
 
-uint8_t get_byte(Bus *bus) {
-
+uint16_t get_word(Bus *bus, uint32_t addr) {
+    return 0x0;
 }
 
 // NOTE: instruction fetch default to CS segment selector

@@ -19,7 +19,9 @@ bool init_bus(Bus *bus);
 
 
 uint8_t* get_byte_addr(Bus *bus);
-uint8_t get_byte(Bus *bus);
+uint8_t get_byte(Bus *bus, uint32_t addr);
+uint16_t get_word(Bus *bus, uint32_t addr);
+uint32_t get_dword(Bus *bus, uint32_t addr);
 uint8_t fetch_inst_byte(Bus *bus);
 
 #endif
