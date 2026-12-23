@@ -1,5 +1,6 @@
 #include <i486/memory.h>
 #include <stdio.h>
+#define _BOT_UTILS_DEBUG_
 
 // TODO: Understand how the 80486 start the instruction and fetch
 

@@ -41,6 +41,7 @@ void init_memory(Memory *mem, MemConfig *conf) {
 
 
 
+
 uint8_t mem_get_byte(Memory *mem, uint32_t addr) {
 
     // TODO: Apply memory map

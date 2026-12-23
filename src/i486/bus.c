@@ -1,8 +1,8 @@
 #include "i486/bus.h"
 #include "i486/cpu.h"
-#include "i486/instructions.h"
 #include "i486/mmu.h"
 
+// TODO complete all types of fetching from memeory first [] (urgent)
 
 bool init_bus(Bus *bus) {
   if (bus == nullptr || bus->mem == nullptr || bus->cpu == nullptr)

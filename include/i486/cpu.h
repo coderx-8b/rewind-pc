@@ -17,13 +17,13 @@
 #define PG(CR0) (CR0 >> 31)
 #define CS_ATTR_D(ATTR) ((ATTR>>3)&1)
 #define VM(EFLAGS) ((EFLAGS >> 17) & 1)
-#define REAL_MODE 0
-#define PROTECTED_MODE 1
-#define VIRTUAL_MODE 2
 
-#define NO_PREFIX 0
-#define OPERAND_SIZE_PREFIX (1<<0)
-#define ADDRESS_SIZE_PREFIX (1<<1)
+constexpr uint8_t REAL_MODE = 0;
+constexpr uint8_t PROTECTED_MODE = 1;
+constexpr uint8_t VIRTUAL_MODE = 2;
+constexpr uint8_t NO_PREFIX = 0;
+constexpr uint16_t OPERAND_SIZE_PREFIX = 1 << 0;
+constexpr uint16_t ADDRESS_SIZE_PREFIX = 1 << 1;
 
 
 typedef struct Bus Bus;

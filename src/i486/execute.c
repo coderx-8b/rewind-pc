@@ -4,7 +4,9 @@
 #include <stdint.h>
 
 
-static inline void add_Eb_Gb(Cpu *cpu, InstructionInfo *inst_info) {}
+static inline void add_Eb_Gb(Cpu *cpu, InstructionInfo *inst_info) {
+    inst_info->operand_size = OPERAND8;
+}
 
 static inline void set_default_op_size(Cpu *cpu, InstructionInfo *inst_info) {
 
