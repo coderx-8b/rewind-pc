@@ -5,28 +5,28 @@
 
 
 static inline void add_Eb_Gb(Cpu *cpu, InstructionInfo *inst_info) {
-    inst_info->operand_size = OPERAND8;
+    cpu->bus->operand_size = OPERAND8;
 }
 
 static inline void set_default_op_size(Cpu *cpu, InstructionInfo *inst_info) {
 
   if (cpu->mode == REAL_MODE) {
-    inst_info->operand_size = OPERAND16;
+    cpu->bus->operand_size = OPERAND16;
     if (cpu->prefix_override & OPERAND_SIZE_PREFIX) {
-      inst_info->operand_size = OPERAND32;
+      cpu->bus->operand_size = OPERAND32;
     }
-    inst_info->address_size = ADDRESS16;
+    cpu->bus->address_size = ADDRESS16;
     if (cpu->prefix_override & ADDRESS_SIZE_PREFIX) {
-      inst_info->address_size = ADDRESS32;
+      cpu->bus->address_size = ADDRESS32;
     }
   } else if (cpu->mode == PROTECTED_MODE) {
-    inst_info->address_size = CS_ATTR_D(cpu->cs.attrs);
-    inst_info->operand_size = inst_info->address_size;
+    cpu->bus->address_size = CS_ATTR_D(cpu->cs.attrs);
+    cpu->bus->operand_size = cpu->bus->address_size;
     if (cpu->prefix_override & OPERAND_SIZE_PREFIX) {
-      inst_info->operand_size = OPERAND16;
+      cpu->bus->operand_size = OPERAND16;
     }
     if (cpu->prefix_override & ADDRESS_SIZE_PREFIX) {
-      inst_info->address_size = ADDRESS16;
+      cpu->bus->address_size = ADDRESS16;
     }
   }
 }

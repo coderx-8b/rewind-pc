@@ -1,6 +1,7 @@
 #include <i486/mmu.h>
 #include <i486/cpu.h>
 #include <i486/exceptions.h>
+#include <stdint.h>
 
 #define Segment_Present(attr)   ((attr >> 15) & 1)
 #define Descriptor_Privilege_Level(attr)    ((attr>>13) & 3)
@@ -19,6 +20,22 @@ static void inline apply_a20_gate(bool a20_gate, uint32_t *addr) {
 
 
 
+uint32_t gen_rm_op_addr(Bus *bus, uint32_t offset) {
+    // NOTE: It assumes for that offset is already & with 0xFFFF (reasearch again)
+    const Cpu *cpu = bus->cpu;
+
+    // NOTE: Assumes OPERAND8 to be 1 16 - 2 and 32 - 3
+    uint8_t ch = bus->operand_size - 1;
+    if ((offset + ch) > bus->seg_to_use->limit) {
+        //TODO Generate exception
+    }
+
+    uint32_t addr = bus->seg_to_use->base_addr + offset;
+    apply_a20_gate(bus->a20_gate, &addr);
+    return addr;
+    
+    
+}
 // This function genereate real mode address 
 uint32_t gen_rm_addr(Bus *bus){
 
@@ -45,6 +62,7 @@ uint32_t gen_rm_addr(Bus *bus){
 // generate gp exception
 // if not then
 // if paging is disabled then logical address is physical address
+
 
 uint32_t gen_pm_addr(Bus *bus) {
 

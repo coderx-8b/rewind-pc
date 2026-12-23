@@ -4,5 +4,6 @@
 #include <stdint.h>
 
 uint32_t gen_rm_addr(Bus *bus);
+uint32_t gen_rm_op_addr(Bus *bus, uint32_t offset);
 uint32_t gen_pm_addr(Bus *bus);
 #endif

@@ -2,9 +2,10 @@
 #include "i486/instructions.h"
 #include <i486/cpu.h>
 #include <stdint.h>
+// TODO Assign segment to use (urgent)
 static inline void resolveOperands(Cpu *cpu, InstructionInfo *inst_info,
                                    uint32_t addr) {
-  if (inst_info->operand_size == OPERAND8) {
+  if (cpu->bus->operand_size == OPERAND8) {
     inst_info->op1 = get_byte(cpu->bus, addr);
     if (((inst_info->mod_rm >> 3) & 7) > 3) {
       inst_info->op2 =
@@ -13,7 +14,7 @@ static inline void resolveOperands(Cpu *cpu, InstructionInfo *inst_info,
       inst_info->op2 =
           GET_LOW_BYTE(*registers_byte[(inst_info->mod_rm >> 3) & 7]);
     }
-  } else if (inst_info->operand_size == OPERAND16) {
+  } else if (cpu->bus->operand_size == OPERAND16) {
     inst_info->op1 = get_word(cpu->bus, addr);
     inst_info->op2 =
         GET_LOW_WORD(*registers_d_word[(inst_info->mod_rm >> 3) & 7]);

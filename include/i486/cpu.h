@@ -36,6 +36,12 @@ uint8_t mem_fetch_next_byte(Bus *bus);
 uint16_t mem_word_fetch(Bus *bus, uint32_t addr);
 uint32_t mem_dword_fetch(Bus *bus, uint32_t addr);
 
+typedef struct SegmentReg {
+    uint32_t base_addr;
+    uint16_t selector;
+    uint32_t limit;
+    uint16_t attrs;
+} SegmentReg;
 
 typedef struct Cpu {
 
@@ -53,43 +59,49 @@ typedef struct Cpu {
   uint32_t ebp;
 
   // segment selectors
-  struct {
-    uint16_t selector;
-    uint32_t base_addr;
-    uint32_t limit;
-    uint16_t attrs;
-  } cs;
-  struct {
-    uint16_t selector;
-    uint32_t base_addr;
-    uint32_t limit;
-    uint16_t attrs;
-  } ss;
-  struct {
-    uint16_t selector;
-    uint32_t base_addr;
-    uint32_t limit;
-    uint16_t attrs;
-  } ds;
-
-  struct {
-    uint16_t selector;
-    uint32_t base_addr;
-    uint32_t limit;
-    uint16_t attrs;
-  } es;
-  struct {
-    uint16_t selector;
-    uint32_t base_addr;
-    uint32_t limit;
-    uint16_t attrs;
-  } fs;
-  struct {
-    uint16_t selector;
-    uint32_t base_addr;
-    uint32_t limit;
-    uint16_t attrs;
-  } gs;
+  SegmentReg cs;
+  SegmentReg ss;
+  SegmentReg ds;
+  SegmentReg es;
+  SegmentReg fs;
+  SegmentReg gs;
+  // struct {
+  //   uint32_t base_addr;
+  //   uint16_t selector;
+  //   uint32_t limit;
+  //   uint16_t attrs;
+  // } cs;
+  // struct {
+  //   uint32_t base_addr;
+  //   uint16_t selector;
+  //   uint32_t limit;
+  //   uint16_t attrs;
+  // } ss;
+  // struct {
+  //   uint32_t base_addr;
+  //   uint16_t selector;
+  //   uint32_t limit;
+  //   uint16_t attrs;
+  // } ds;
+  //
+  // struct {
+  //   uint32_t base_addr;
+  //   uint16_t selector;
+  //   uint32_t limit;
+  //   uint16_t attrs;
+  // } es;
+  // struct {
+  //   uint32_t base_addr;
+  //   uint16_t selector;
+  //   uint32_t limit;
+  //   uint16_t attrs;
+  // } fs;
+  // struct {
+  //   uint32_t base_addr;
+  //   uint16_t selector;
+  //   uint32_t limit;
+  //   uint16_t attrs;
+  // } gs;
 
   uint32_t eflags;
   uint32_t eip;
@@ -106,15 +118,15 @@ typedef struct Cpu {
   } idtr;
 
   struct {
-    uint16_t selector;
     uint32_t base_addr;
+    uint16_t selector;
     uint32_t limit;
     uint16_t attrs;
   } ldtr;
 
   struct {
-    uint16_t selector;
     uint32_t base_addr;
+    uint16_t selector;
     uint32_t limit;
     uint16_t attrs;
   } tr;

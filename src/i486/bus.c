@@ -14,12 +14,18 @@ bool init_bus(Bus *bus) {
 }
 
 uint8_t get_byte(Bus *bus, uint32_t addr) {
+    if (PE(bus->cpu->cr0) == 0) {
+        return mem_get_byte(bus->mem, gen_rm_op_addr(bus, addr));
+    } else if (PE(bus->cpu->cr0) == 1 && VM(bus->cpu->eflags) == 0) {
+
+    }
     return 0x0;
 }
 
 uint16_t get_word(Bus *bus, uint32_t addr) {
     return 0x0;
 }
+
 
 // NOTE: instruction fetch default to CS segment selector
 
